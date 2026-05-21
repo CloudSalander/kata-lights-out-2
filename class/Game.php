@@ -13,6 +13,7 @@ class Game {
         [0, 1], 
         [0, -1]   
     ];
+    const END_MSG = "Door unlocked! YEAH!";
     
     private array $boxes;
 
@@ -48,6 +49,23 @@ class Game {
 
     private function switchBox(int $x, int $y): void {
         $this->boxes[$x][$y] = !$this->boxes[$x][$y];
+    }
+
+    public function endGame(): bool {
+        if($this->checkFinish()) {
+            echo self::END_MSG;
+            return true;
+        }
+        return false;
+    }
+
+    private function checkFinish(): bool {
+        foreach($this->boxes as $row) {
+            foreach($row as $box) {
+                if(!$box) return false;
+            }
+        }
+        return true;
     }
 }
 ?>
