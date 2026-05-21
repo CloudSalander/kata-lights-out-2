@@ -1,7 +1,7 @@
 <?php 
 
 class Game {
-
+    //TODO: Enable board values customization
     const ROWS = 4;
     const COLUMNS = 4;
     const NOT_PUSHED = "X";
@@ -13,12 +13,15 @@ class Game {
         [0, 1], 
         [0, -1]   
     ];
+    const ASK_BOARD = "Do you want clean Board?(yes,no)";
     const END_MSG = "Door unlocked! YEAH!";
     
     private array $boxes;
 
-    public function __construct(){
-        $this->initializeGame();
+    public function __construct() {
+        $option = readline(self::ASK_BOARD);
+        if(strcasecmp($option,"yes") == 0)  $this->initializeCleanBoard();
+        else $this->generateRandomBoard();
     }
 
     public function print(): void {
@@ -41,10 +44,14 @@ class Game {
         $this->print();
     }
 
-    private function initializeGame(): void {
+    private function initializeCleanBoard(): void {
         for($i = 0; $i < self::ROWS; ++$i) {
             $this->boxes[$i] = array_fill(0,self::COLUMNS,false);
         }
+    }
+
+    private function initializeRandomBoard(): void {
+
     }
 
     private function switchBox(int $x, int $y): void {
