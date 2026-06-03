@@ -21,7 +21,7 @@ class Game {
     public function __construct() {
         $option = readline(self::ASK_BOARD);
         if(strcasecmp($option,"yes") == 0)  $this->initializeCleanBoard();
-        else $this->generateRandomBoard();
+        else $this->initializeRandomBoard();
     }
 
     public function print(): void {
@@ -51,7 +51,12 @@ class Game {
     }
 
     private function initializeRandomBoard(): void {
-
+        for($i = 0; $i < self::ROWS; ++$i) {
+            for($j = 0; $j < self::COLUMNS; ++$j) {
+                //Joder, esta línea, no?¿ :D
+                $this->boxes[$i][$j] = random_int(0,1) ? true : false;
+            }
+        }
     }
 
     private function switchBox(int $x, int $y): void {
